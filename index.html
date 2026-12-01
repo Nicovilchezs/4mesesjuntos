@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 4 meses, mi amor ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #100d1c, #25152f, #171126);
+            color: #fff;
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 15px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: aparecer 1.5s ease;
+        }
+
+        .subtitle {
+            color: #e9a9ce;
+            letter-spacing: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(35px, 8vw, 52px);
+            color: #ffc5df;
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px #e77dbb55;
+        }
+
+        .description {
+            color: #d9c4dc;
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 190, 225, 0.2);
+            border-radius: 22px;
+            padding: 25px;
+            box-shadow: 0 10px 40px #00000040;
+            backdrop-filter: blur(10px);
+        }
+
+        .photo {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.04);
+            margin-bottom: 25px;
+        }
+
+        .photo-placeholder {
+            display: none;
+            padding: 55px 15px;
+            border: 1px dashed #d98dbb;
+            border-radius: 15px;
+            color: #e9b6d5;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #ffc5df;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .letter {
+            color: #eee0ed;
+            font-size: 16px;
+            line-height: 1.9;
+            text-align: left;
+            white-space: pre-line;
+        }
+
+        .signature {
+            margin-top: 28px;
+            color: #ffb9d8;
+            font-size: 25px;
+            line-height: 1.6;
+        }
+
+        .heart {
+            color: #ff83b9;
+            font-size: 23px;
+            display: inline-block;
+            animation: latido 1.2s infinite;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #bda8c5;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* BOTÓN DE MÚSICA */
+
+        .music-button {
+            background: linear-gradient(135deg, #bd6caa, #754b9b);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 13px 22px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px #bd6caa44;
+            transition: 0.3s;
+            font-family: Arial, sans-serif;
+        }
+
+        .music-button:hover {
+            transform: scale(1.05);
+        }
+
+        .music-button:active {
+            transform: scale(0.96);
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -30px;
+            color: #ff9bc9;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+            animation: flotar linear forwards;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes latido {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.25);
+            }
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(40deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 18px;
+            }
+
+            .letter {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MÚSICA DE FONDO -->
+    <audio id="musica" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <main class="container">
+
+        <p class="subtitle">PARA MI PERSONA FAVORITA</p>
+
+        <h1>Felices 4 meses ❤️</h1>
+
+        <p class="description">
+            Un pequeño detalle para alguien muy especial.
+        </p>
+
+        <section class="card">
+
+            <!-- TU DIBUJO -->
+            <img
+                src="dibujo.png"
+                alt="Nuestro dibujo juntos"
+                class="photo"
+                id="foto"
+            >
+
+            <div class="photo-placeholder" id="placeholder">
+                ❤️
+                <p>Aquí irá nuestro dibujito</p>
+                <small>Coloca tu imagen como dibujo.jpg</small>
+            </div>
+
+            <h2>Hola, mi amor ❤️</h2>
+
+            <!-- BOTÓN DE MÚSICA -->
+            <button
+                class="music-button"
+                id="botonMusica"
+                onclick="controlarMusica()"
+            >
+                ♫ Reproducir nuestra canción
+            </button>
+
+            <p class="letter">Ya han pasado 4 meses desde que estamos juntos oficialmente y no he tenido más que momentos felices junto a ti, ya sea en llamada o estando contigo a tu lado c:
+
+El viaje que tuvimos a Lima fue muy especial para mí y todo valió la pena porque estaba contigo c:
+
+No aguanto las ganas de volver a verte, mi vida, y hacer que esto tenga futuro para ambos.
+
+Eres la mejor y de eso no lo dudes. Estoy seguro de que nos irá muy bien a ambos c:
+
+Te dejo este dibujo de los dos que compré de mi amiga Nep para recordar este momento.
+
+¡Felices 4 meses, mi amor! Te amo muchoooo ❤️❤️</p>
+
+            <div class="signature">
+                Con mucho amor,<br>
+                para ti ❤️
+            </div>
+
+            <div class="heart">♥</div>
+
+        </section>
+
+        <p class="footer">
+            4 MESES JUNTOS · Y MUCHOS MÁS POR VENIR
+        </p>
+
+    </main>
+
+    <script>
+
+        // ELEMENTOS
+        const foto = document.getElementById("foto");
+        const placeholder = document.getElementById("placeholder");
+
+        const musica = document.getElementById("musica");
+        const boton = document.getElementById("botonMusica");
+
+
+        // MOSTRAR MENSAJE SI NO SE ENCUENTRA LA FOTO
+        foto.addEventListener("error", () => {
+            foto.style.display = "none";
+            placeholder.style.display = "block";
+        });
+
+
+        // CONTROLAR MÚSICA
+        async function controlarMusica() {
+
+            if (musica.paused) {
+
+                try {
+                    await musica.play();
+                    boton.innerHTML = "♫ Pausar nuestra canción";
+
+                } catch (error) {
+                    boton.innerHTML = "No se pudo reproducir";
+                }
+
+            } else {
+
+                musica.pause();
+                boton.innerHTML = "♫ Reproducir nuestra canción";
+
+            }
+        }
+
+
+        // CREAR CORAZONES FLOTANTES
+        function crearCorazon() {
+
+            const corazon = document.createElement("div");
+
+            corazon.classList.add("floating-heart");
+
+            corazon.innerHTML = Math.random() > 0.5 ? "♥" : "♡";
+
+            corazon.style.left = Math.random() * 100 + "vw";
+
+            corazon.style.fontSize =
+                (12 + Math.random() * 20) + "px";
+
+            corazon.style.animationDuration =
+                (6 + Math.random() * 5) + "s";
+
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 11000);
+        }
+
+
+        // GENERAR CORAZONES CADA 700 MILISEGUNDOS
+        setInterval(crearCorazon, 700);
+
+    </script>
+
+</body>
+</html>
